@@ -4,21 +4,25 @@ import Flower from './components/Flower';
 import './App.css';
 
 function App() {
+  const flowersList = [
+    { id: 1, flowerName: "שושן צחור", petalColor: "white", centerColor: "yellow" },
+    { id: 2, flowerName: "כלנית", petalColor: "red", centerColor: "black" },
+    { id: 3, flowerName: "חרצית", petalColor: "yellow", centerColor: "orange" },
+    { id: 4, flowerName: "סחלב", petalColor: "purple", centerColor: "pink" }
+  ];
+
   return (
     <div className="App">
       <Header />
       <main>
-        {/* מופע מלא עם כל המאפיינים */}
-        <Flower flowerName="שושן צחור" petalColor="white" centerColor="yellow" />
-
-        {/* מופע נוסף עם שם וצבע עלי כותרת */}
-        <Flower flowerName="כלנית" petalColor="red" />
-
-        {/* מופע נוסף עם שם וצבע עלה מרכזי */}
-        <Flower flowerName="חרצית" centerColor="orange" />
-
-        {/* מופע נוסף עם מאפיין שם הפרח בלבד (ישמשו ערכי ברירת המחדל לצבעים) */}
-        <Flower flowerName="סחלב" />
+        {flowersList.map((flower) => (
+          <Flower 
+            key={flower.id} 
+            flowerName={flower.flowerName} 
+            petalColor={flower.petalColor} 
+            centerColor={flower.centerColor} 
+          />
+        ))}
       </main>
     </div>
   );
