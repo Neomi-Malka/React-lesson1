@@ -7,7 +7,6 @@ function Flower({
   centerColor = "yellow" 
 }) {
   
-  // פונקציה שתופעל בעת לחיצה על הפרח
   const handleClick = () => {
     alert(`אני פרח מסוג ${flowerName}`);
   };
